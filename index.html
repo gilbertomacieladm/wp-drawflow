@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Manager · Estratégias 2026</title>
+    <!-- As ferramentas mágicas: React, Tailwind e Lucide Icons -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+        
+        // Ícones (Tradução dos nomes para componentes)
+        const Icon = ({ name, className }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} className={className}></i>;
+        };
+
+
+        const STRATEGY_DATA = [
+            {
+                id: "E01",
+                tier: "A+",
+                title: "Networking 1:1",
+                sub: "Âncoras G20 · Acima de 80 assessores",
+                owner: "Guilherme",
+                tags: ["outbound-hot"],
+                funnel: {
+                    acquisition: ["Mapear G20 via rede Guilherme", "Conexões LinkedIn 1º/2º grau", "Engajamento passivo"],
+                    engagement: ["Evento VIP exclusivo ≤12p", "Almoço / jantar 1:1", "Co-criação Partnership Pro", "Presskit físico + valuation"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Preço travado 24 meses", "QBR trimestral", "Upsell módulos"]
+                }
+            },
+            {
+                id: "E02",
+                tier: "A",
+                title: "Orgânico",
+                sub: "30–80 assessores · Foco primário",
+                owner: "V4 + Guilherme",
+                tags: ["organic"],
+                funnel: {
+                    acquisition: ["Conteúdo linkedin - perfil Guilherme", "Post Insta + Meta | Repost Linkedin", "Relações Públicas"],
+                    engagement: ["Engajamento diário 20min", "Isca: calc. de comissão", "Isca: diagnóstico societário", "Convite demo"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["NPS mensal", "Upsell módulos", "Programa indicação"]
+                }
+            },
+            {
+                id: "E03",
+                tier: "A",
+                title: "Eventos Presenciais",
+                sub: "30–80 assessores · Relacionamento",
+                owner: "V4 + Guilherme",
+                tags: ["outbound-cold", "outbound-hot"],
+                funnel: {
+                    acquisition: ["SDR telefone · convite", "Email convite com COP", "LinkedIn Driva · nominal"],
+                    engagement: ["Evento mensal R$3k · 35–50p", "Tema: partnership", "Follow-up pós-evento", "Demo personalizada"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Indicação networking", "NPS", "Upsell Partnership Pro"]
+                }
+            },
+            {
+                id: "E04",
+                tier: "A",
+                title: "LinkedIn Ads",
+                sub: "30–80 assessores · Escala",
+                owner: "V4",
+                tags: ["paid"],
+                funnel: {
+                    acquisition: ["LinkedIn Ads · dor", "Sócios-diret. + heads", "Clusters Sudeste/Sul"],
+                    engagement: ["LP captação", "Isca: calculadora", "Diagnóstico societário", "Demo personalizada"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Setup + MRR", "Upsell módulos", "Indicação"]
+                }
+            },
+            {
+                id: "E05",
+                tier: "A",
+                title: "Meta Ads + Lista",
+                sub: "30–80 assessores · Direcionado",
+                owner: "V4",
+                tags: ["paid"],
+                funnel: {
+                    acquisition: ["Upload lista enriquecida", "Custom Audience Meta", "Anúncios Captura Demanda"],
+                    engagement: ["Isca: calc. comissão", "Diagnóstico societário", "Remarketing", "Demo personalizada"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["MRR + Setup", "Upsell módulos", "Email retenção"]
+                }
+            },
+            {
+                id: "E06",
+                tier: "A",
+                title: "Outbound Frio A",
+                sub: "30–80 assessores · Prospecção",
+                owner: "V4",
+                tags: ["outbound-cold"],
+                funnel: {
+                    acquisition: ["Email frio · 3 toques", "SDR telefone", "LinkedIn auto · Driva"],
+                    engagement: ["Convite evento presencial", "Diagnóstico gratuito", "LinkedIn follow", "Demo personalizada"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["NPS", "Programa indicação", "Relacionamento"]
+                }
+            },
+            {
+                id: "E07",
+                tier: "B",
+                title: "Cerco Digital Meta",
+                sub: "5–30 assessores · Automação",
+                owner: "V4",
+                tags: ["paid"],
+                funnel: {
+                    acquisition: ["Custom Audience lista", "Conteúdo educativo", "Brand awareness"],
+                    engagement: ["Case prova social", "Isca calc/diagnóstico", "Oferta demo", "Remarketing"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Email quinzenal", "Programa indicação", "Upsell → Curva A"]
+                }
+            },
+            {
+                id: "E08",
+                tier: "B",
+                title: "LinkedIn Ads B",
+                sub: "5–30 assessores · Volume",
+                owner: "V4",
+                tags: ["paid"],
+                funnel: {
+                    acquisition: ["Ads faixa 5–30", "Copy: dor específica"],
+                    engagement: ["LP captação", "Isca calculadora", "Webinar mensal", "Email nutrição"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Email retenção", "Upsell → Curva A", "Suporte self-service"]
+                }
+            },
+            {
+                id: "E09",
+                tier: "B",
+                title: "Google Ads Intenção",
+                sub: "5–30 assessores · Busca",
+                owner: "V4",
+                tags: ["paid"],
+                funnel: {
+                    acquisition: ["Palavras intenção (XP/BTG)", "Gestão societária", "Busca fundo funil"],
+                    engagement: ["Lp Captura", "Isca Calculo Comissão", "Isca Diagnóstico Societério", "Demo"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Email onboarding", "Upsell módulos", "Base de conhecimento"]
+                }
+            },
+            {
+                id: "E10",
+                tier: "B",
+                title: "Webinar Mensal",
+                sub: "5–30 assessores · Conteúdo",
+                owner: "V4",
+                tags: ["organic", "paid"],
+                funnel: {
+                    acquisition: ["Email base existente", "Anúncio Meta/LinkedIn", "LinkedIn Driva convite"],
+                    engagement: ["Webinar temático", "Oferta demo", "Oferta Iscas (dependendo do tema)"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Seq. email pós-webinar", "Indicação", "Comunidade"]
+                }
+            },
+            {
+                id: "E11",
+                tier: "B",
+                title: "Outbound Frio B",
+                sub: "5–30 assessores · Volume",
+                owner: "V4",
+                tags: ["outbound-cold"],
+                funnel: {
+                    acquisition: ["LinkedIn auto Driva", "Email frio · 7 dias"],
+                    engagement: ["SDR após 1 contato", "Convite isca ou webinar", "Demo coletiva"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Email retenção", "Indicação", "Automação"]
+                }
+            },
+            {
+                id: "E12",
+                tier: "Partners",
+                title: "Networking Jurídico",
+                sub: "Advogados e Contábeis",
+                owner: "Guilherme",
+                tags: ["outbound-hot"],
+                funnel: {
+                    acquisition: ["Abordagem direta Guil.", "Background jurídico", "10 adv + 10 contábeis"],
+                    engagement: ["Reunião apresentação", "Material exclusivo", "Facilitação de fluxo", "Demo técnica"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Indicações contínuas", "Relatório trimestral", "Evento parceiros"]
+                }
+            },
+            {
+                id: "E13",
+                tier: "C",
+                title: "Rebote Passivo",
+                sub: "Menos de 5 assessores",
+                owner: "Sistema",
+                tags: ["rebote"],
+                funnel: {
+                    acquisition: ["Iscas Curva B (rebote)", "Busca orgânica"],
+                    engagement: ["CRM tag auto", "Sem ação ativa H1", "Iscas auto-serviço"],
+                    monetization: ["SDR qualifica", "Fechamento closer"],
+                    retention: ["Revisar H2", "Escalabilidade"]
+                }
+            }
+        ];
+
+
+        const TAG_CONFIG = {
+            "paid": { label: "Tráfego Pago", color: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
+            "organic": { label: "Orgânico", color: "bg-green-500/20 text-green-400 border-green-500/30" },
+            "outbound-hot": { label: "Outbound Quente", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
+            "outbound-cold": { label: "Outbound Frio", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
+            "rebote": { label: "Rebote", color: "bg-gray-500/20 text-gray-400 border-gray-500/30" }
+        };
+
+
+        const TIER_COLORS = {
+            "A+": "bg-white/10 text-white border-white/20",
+            "A": "bg-indigo-600 text-white border-indigo-400/50",
+            "B": "bg-emerald-600 text-white border-emerald-400/50",
+            "Partners": "bg-orange-700 text-white border-orange-500/50",
+            "C": "bg-zinc-800 text-zinc-400 border-zinc-700"
+        };
+
+
+        function App() {
+            const [searchTerm, setSearchTerm] = useState('');
+            const [activeTier, setActiveTier] = useState('All');
+            const [selectedStrategy, setSelectedStrategy] = useState(null);
+
+
+            const tiers = ['All', 'A+', 'A', 'B', 'Partners', 'C'];
+
+
+            const filteredStrategies = useMemo(() => {
+                return STRATEGY_DATA.filter(s => {
+                    const matchesSearch = s.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                                          s.id.toLowerCase().includes(searchTerm.toLowerCase());
+                    const matchesTier = activeTier === 'All' || s.tier === activeTier;
+                    return matchesSearch && matchesTier;
+                });
+            }, [searchTerm, activeTier]);
+
+
+            return (
+                <div className="min-h-screen bg-[#1a0000] text-zinc-100 p-4 md:p-8 font-sans selection:bg-amber-500/30">
+                    <header className="max-w-7xl mx-auto mb-10 text-center">
+                        <div className="inline-block mb-3">
+                            <span className="text-[10px] uppercase tracking-[0.3em] text-amber-500/60 font-bold">WP Manager · Business OS 2026</span>
+                        </div>
+                        <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
+                            ESTRATÉGIAS DE <span className="text-amber-400 underline decoration-amber-500/30 underline-offset-8">CANAL</span>
+                        </h1>
+                    </header>
+
+
+                    <div className="max-w-7xl mx-auto mb-8 space-y-4 md:space-y-0 md:flex md:items-center md:justify-between gap-4">
+                        <div className="relative flex-1 max-w-md">
+                            <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <input 
+                                type="text" 
+                                placeholder="Buscar estratégia..."
+                                className="w-full bg-zinc-900/50 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-amber-500/50 text-sm"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+                        <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+                            {tiers.map(tier => (
+                                <button
+                                    key={tier}
+                                    onClick={() => setActiveTier(tier)}
+                                    className={`px-4 py-2 rounded-xl text-xs font-bold uppercase border transition-all ${
+                                        activeTier === tier ? 'bg-amber-500 text-black' : 'bg-zinc-900/50 text-zinc-400 border-white/5'
+                                    }`}
+                                >{tier}</button>
+                            ))}
+                        </div>
+                    </div>
+
+
+                    <div className="max-w-7xl mx-auto space-y-4 pb-32">
+                        {filteredStrategies.map((strategy) => (
+                            <div 
+                                key={strategy.id}
+                                onClick={() => setSelectedStrategy(selectedStrategy?.id === strategy.id ? null : strategy)}
+                                className={`bg-zinc-900/40 border rounded-2xl overflow-hidden cursor-pointer transition-all ${selectedStrategy?.id === strategy.id ? 'border-amber-500' : 'border-white/5'}`}
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-12 items-center p-4">
+                                    <div className="col-span-4">
+                                        <div className="flex items-center gap-2 mb-1">
+                                            <span className="text-[10px] font-mono text-zinc-500">{strategy.id}</span>
+                                            <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase ${TIER_COLORS[strategy.tier]}`}>{strategy.tier}</span>
+                                        </div>
+                                        <h3 className="font-bold text-white">{strategy.title}</h3>
+                                        <p className="text-[11px] text-zinc-500">{strategy.sub}</p>
+                                    </div>
+                                    <div className="col-span-7 hidden md:flex gap-4">
+                                        <div className="text-[10px] text-zinc-500 uppercase font-bold">Responsável: <span className="text-amber-400">{strategy.owner}</span></div>
+                                    </div>
+                                    <div className="col-span-1 flex justify-end">
+                                        <Icon name="chevron-right" className={`w-5 h-5 transition-transform ${selectedStrategy?.id === strategy.id ? 'rotate-90' : ''}`} />
+                                    </div>
+                                </div>
+
+
+                                {selectedStrategy?.id === strategy.id && (
+                                    <div className="p-6 bg-black/40 border-t border-white/5 grid grid-cols-1 md:grid-cols-4 gap-6">
+                                        <FunnelColumn title="Aquisição" icon="target" items={strategy.funnel.acquisition} color="rose" />
+                                        <FunnelColumn title="Engajamento" icon="zap" items={strategy.funnel.engagement} color="amber" />
+                                        <FunnelColumn title="Monetização" icon="dollar-sign" items={strategy.funnel.monetization} color="emerald" />
+                                        <FunnelColumn title="Retenção" icon="user-check" items={strategy.funnel.retention} color="blue" />
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl bg-[#2d0000] border border-amber-500/30 rounded-2xl p-4 shadow-2xl z-50 flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shrink-0">
+                            <Icon name="zap" className="w-5 h-5 text-black" />
+                        </div>
+                        <div>
+                            <div className="text-[10px] font-black uppercase text-amber-400">Pré-requisito A e B</div>
+                            <p className="text-xs text-white">Enriquecer lista com <strong>Driva</strong>. Vital para Custom Audience e SDR.</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+
+        function FunnelColumn({ title, icon, items, color }) {
+            const colors = {
+                rose: "text-rose-400 border-rose-500/20 bg-rose-500/10",
+                amber: "text-amber-400 border-amber-500/20 bg-amber-500/10",
+                emerald: "text-emerald-400 border-emerald-500/20 bg-emerald-500/10",
+                blue: "text-blue-400 border-blue-500/20 bg-blue-500/10"
+            };
+            return (
+                <div className="space-y-3">
+                    <div className={`flex items-center gap-2 border-b pb-2 ${colors[color].split(' ')[1]}`}>
+                        <Icon name={icon} className={`w-3 h-3 ${colors[color].split(' ')[0]}`} />
+                        <span className={`text-[10px] font-black uppercase tracking-widest ${colors[color].split(' ')[0]}`}>{title}</span>
+                    </div>
+                    {items.map((item, i) => (
+                        <div key={i} className="text-xs text-zinc-300 p-2 bg-white/5 rounded-lg leading-relaxed flex gap-2">
+                           <span className="opacity-40">•</span> {item}
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
